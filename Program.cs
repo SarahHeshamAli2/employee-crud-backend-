@@ -47,8 +47,10 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.WithOrigins("http://localhost:5173")
-              .AllowAnyHeader()
+       policy.WithOrigins(
+                "http://localhost:5173",
+                "https://employee-crud-backend-production.up.railway.app/api"
+            )              .AllowAnyHeader()
               .AllowAnyMethod();
     });
 });
