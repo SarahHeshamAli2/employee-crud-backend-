@@ -20,7 +20,13 @@ public async Task<List<Employee>> GetAllAsync(string? search)
 
     if (!string.IsNullOrWhiteSpace(search))
     {
-        query = query.Where(e =>
+            var isPostgres = _context.Database.IsNpgsql();
+      
+    query = isPostgres
+        ? query.Where(e =>
+            EF.Functions.ILike(e.Name, $"%{search}%") ||
+            EF.Functions.ILike(e.Department, $"%{search}%"))
+        : query.Where(e =>
             EF.Functions.Like(e.Name, $"%{search}%") ||
             EF.Functions.Like(e.Department, $"%{search}%")
         );
